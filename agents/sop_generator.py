@@ -60,6 +60,7 @@ Format in plain text with clear section headers using dashes, not markdown symbo
         return {"success": True, "data": response.content[0].text.strip()}
 
     except anthropic.APIError as e:
-        return {"success": False, "error": f"Claude API error: {str(e)}"}
+        return {"success": False, "error_type": "upstream_api",
+                "error": f"Claude API error: {str(e)}"}
     except Exception as e:
-        return {"success": False, "error": str(e)}
+        return {"success": False, "error_type": "unknown", "error": str(e)}

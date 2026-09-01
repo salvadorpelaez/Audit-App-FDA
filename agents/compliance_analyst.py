@@ -85,8 +85,10 @@ Be precise. If the product description does not mention something required by th
         return {"success": True, "data": result}
 
     except json.JSONDecodeError as e:
-        return {"success": False, "error": f"Claude returned malformed JSON: {str(e)}"}
+        return {"success": False, "error_type": "bad_response",
+                "error": f"Claude returned malformed JSON: {str(e)}"}
     except anthropic.APIError as e:
-        return {"success": False, "error": f"Claude API error: {str(e)}"}
+        return {"success": False, "error_type": "upstream_api",
+                "error": f"Claude API error: {str(e)}"}
     except Exception as e:
-        return {"success": False, "error": str(e)}
+        return {"success": False, "error_type": "unknown", "error": str(e)}
